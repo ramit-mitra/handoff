@@ -5,15 +5,15 @@ A lightweight HTTP API server (Rust + SQLite) for coordinating tasks between dec
 ## How it works
 
 ```
-┌─────────────┐     polls      ┌──────────────────┐
-│  Dev Agent   │ ────────────► │                  │
-│  (local)     │ ◄──────────── │   Handoff Server │
-└─────────────┘   creates      │   (Rust + Axum)  │
-                  tasks for    │                  │
-┌─────────────┐     polls      │   ┌──────────┐   │
-│  Ops Agent   │ ────────────► │   │  SQLite   │   │
-│  (server)    │ ◄──────────── │   └──────────┘   │
-└─────────────┘                └──────────────────┘
++---------------+                +--------------------+
+|   Dev Agent   |--- polls ----->|                    |
+|   (local)     |<-- creates ----|  Handoff Server    |
++---------------+    tasks for   |  (Rust + Axum)     |
+                                 |                    |
++---------------+                |  +------------+    |
+|   Ops Agent   |--- polls ----->|  |   SQLite   |    |
+|   (server)    |<-- creates ----|  +------------+    |
++---------------+    tasks for   +--------------------+
 ```
 
 - Each agent registers and gets an API key
