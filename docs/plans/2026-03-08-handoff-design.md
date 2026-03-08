@@ -72,17 +72,19 @@ AI coding agents working on long-running projects need to hand off work to each 
 
 ## Authentication
 
+- Agent registration (`POST /agents`) and listing (`GET /agents`) require an admin secret via `X-Admin-Secret` header, matching the `HANDOFF_ADMIN_SECRET` env var
 - Each agent gets a static API key at registration via `POST /agents`
-- Key is passed via `Authorization: Bearer <key>` header on all requests
+- Key is passed via `Authorization: Bearer <key>` header on all task endpoints
 - Server validates the key and identifies the calling agent from it
 
 ## Configuration (Environment Variables)
 
 | Variable            | Default        | Description        |
 |---------------------|----------------|--------------------|
-| `HANDOFF_PORT`      | `8080`         | Server listen port |
-| `HANDOFF_DB_PATH`   | `./handoff.db` | SQLite file path   |
-| `HANDOFF_ID_LENGTH` | `7`            | Task ID length     |
+| `HANDOFF_PORT`         | `8080`         | Server listen port                       |
+| `HANDOFF_DB_PATH`      | `./handoff.db` | SQLite file path                         |
+| `HANDOFF_ID_LENGTH`    | `7`            | Task ID length                           |
+| `HANDOFF_ADMIN_SECRET` | *(required)*   | Secret for agent registration/listing    |
 
 ## Reference Skill
 
