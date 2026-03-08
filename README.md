@@ -35,19 +35,22 @@ cargo build --release
 | `HANDOFF_PORT` | `8080` | Server listen port |
 | `HANDOFF_DB_PATH` | `./handoff.db` | SQLite file path |
 | `HANDOFF_ID_LENGTH` | `7` | Task ID length (lowercase alphanumeric) |
+| `HANDOFF_ADMIN_SECRET` | *(required)* | Secret for agent registration/listing |
 
 ## API
 
-### Agents (no auth required)
+### Agents (admin secret required)
 
 ```bash
 # Register an agent (returns API key)
 curl -X POST localhost:8080/agents \
   -H 'Content-Type: application/json' \
+  -H 'X-Admin-Secret: your-admin-secret' \
   -d '{"name": "dev-agent"}'
 
 # List all agents
-curl localhost:8080/agents
+curl localhost:8080/agents \
+  -H 'X-Admin-Secret: your-admin-secret'
 ```
 
 ### Tasks (auth required)
