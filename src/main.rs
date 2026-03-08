@@ -1,8 +1,9 @@
 mod auth;
 mod db;
+mod handlers;
 mod models;
 
-use axum::{Router, routing::get};
+use axum::{Router, routing::get, routing::post};
 use tokio::net::TcpListener;
 use std::env;
 
@@ -17,6 +18,7 @@ async fn main() {
 
     let app = Router::new()
         .route("/health", get(health))
+        .route("/agents", post(handlers::agents::create_agent).get(handlers::agents::list_agents))
         .with_state(pool);
 
     let addr = format!("0.0.0.0:{}", port);
